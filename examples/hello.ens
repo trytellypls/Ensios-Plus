@@ -1,0 +1,15 @@
+say "Hello World!"
+
+let name = "Ensios+"
+let age = 13
+
+if age >= 13:
+    say "Welcome!"
+
+repeat 3:
+    say "Hello!"
+
+function greet(who):
+    say "Hello " + who
+
+greet(name)
