@@ -83,7 +83,7 @@ impl Parser {
             let name = self.name()?; self.expect("(")?; let mut params = Vec::new();
             while !self.sym(")") {
                 let p = self.name()?;
-                if params.contains(&p) { return Err(self.err(format!("The parameter '{p}' is listed twice")); }
+                if params.contains(&p) { return Err(self.err(format!("The parameter '{p}' is listed twice"))); }
                 params.push(p);
                 if !self.sym(",") { self.expect(")")?; break; }
             }
