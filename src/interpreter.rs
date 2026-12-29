@@ -308,7 +308,7 @@ impl Interpreter {
     fn call(&mut self, callee: Value, args: Vec<Value>, line: usize) -> Result<Value, Error> {
         match callee {
             Value::Builtin(name) => builtins::call(name, &args, line),
-            Value::Method(owner, name) => builtins::method(&owner, &name, line),
+            Value::Method(owner, name) => builtins::method(&owner, &name, &args, line),
             Value::Function(f, captured, file) => {
                 if args.len() != f.params.len() { return fail(line, format!("'{}' needs {} value(s) but got {}", f.name, f.params.len(), args.len())); }
                 if self.calls >= MAX_CALLS {
